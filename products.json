@@ -1,0 +1,43 @@
+{
+  "updated": "2026-12-21",
+  "sample": false,
+  "guide": "사진은 photos 폴더에 넣고 image에 파일명만 적으세요. featured가 true인 상품은 맨 위 「주력 상품」에 크게, false인 상품은 「이번 주 신상품」에 나옵니다. status는 available(판매중) / last_one(마지막 1점) / sold_out(판매완료) 중 하나입니다.",
+  "products": [
+    {
+      "id": "p_mocha_setup",
+      "name": "모카 패딩 조끼 · 팬츠 셋업",
+      "size": "",
+      "color": "모카 브라운",
+      "price": "카카오톡으로 문의",
+      "image": "mocha-setup.jpg",
+      "featured": true,
+      "sample": false,
+      "status": "available",
+      "note": ""
+    },
+    {
+      "id": "p_check_boucle",
+      "name": "체크 부클 자켓 코디",
+      "size": "",
+      "color": "베이지 체크",
+      "price": "카카오톡으로 문의",
+      "image": "check-boucle.jpg",
+      "featured": false,
+      "sample": false,
+      "status": "available",
+      "note": ""
+    },
+    {
+      "id": "p_forest_quilt",
+      "name": "포레스트 그린 누빔 자켓 & 퀼팅 와이드 팬츠",
+      "size": "",
+      "color": "포레스트 그린 · 블랙",
+      "price": "카카오톡으로 문의",
+      "image": "forest-quilt.jpg",
+      "featured": false,
+      "sample": false,
+      "status": "available",
+      "note": ""
+    }
+  ]
+}
