@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FAF8F5">
+  <meta name="robots" content="noindex, nofollow">
+  <title>101애비뉴 | 새 옷 올리기</title>
+  <style>
+    /* =========================================================
+       101애비뉴 — 어머님 전용 새 옷 올리기 화면 (부티크 리디자인)
+       - 고객 페이지와 같은 팔레트 · 큰 버튼 · 큰 글씨 · 쉬운 한국어
+       - 재고 상태 원터치: [판매중] [마지막 1점] [판매완료]
+       ========================================================= */
+    :root {
+      --bg: #FAF8F5;
+      --card: #FFFFFF;
+      --ink: #1C1B1A;
+      --muted: #5F5952;
+      --line: rgba(28, 27, 26, .10);
+      --line-strong: rgba(28, 27, 26, .22);
+      --bronze: #8C6F4E;
+      --bronze-ink: #6E5538;
+      --bronze-soft: #F3EDE4;
+      --kakao: #FEE500;
+      --ok: #2F6B45;
+      --danger: #6B4A3A;
+      --shadow: 0 12px 32px rgba(28, 27, 26, .07), 0 1px 2px rgba(28, 27, 26, .04);
+      --serif: "Noto Serif KR", "Noto Serif CJK KR", "Nanum Myeongjo", "AppleMyungjo", "Batang", Georgia, serif;
+      --sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 19px;
+      line-height: 1.55;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--bronze-ink); }
+    button, input { font-family: inherit; }
+
+    :focus-visible { outline: 3px solid var(--bronze); outline-offset: 3px; border-radius: 8px; }
+
+    .sr-only {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .wrap { width: min(100% - 28px, 560px); margin-inline: auto; }
+
+    /* ---------- 공통 버튼 ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 62px;
+      padding: 14px 20px;
+      border: 1px solid transparent;
+      border-radius: 16px;
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: rgba(28, 27, 26, .08);
+      transition: background-color .16s ease, transform .1s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn[disabled] { opacity: .55; cursor: default; }
+    .btn-block { display: flex; width: 100%; }
+    .emoji { font-size: 1.1em; line-height: 1; }
+
+    .btn-photo {
+      min-height: 92px;
+      font-size: 25px;
+      background: var(--ink);
+      color: #FFFFFF;
+      border: 0;
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(28, 27, 26, .18);
+    }
+    .btn-photo:hover { background: #2E2C2A; }
+
+    .btn-submit {
+      min-height: 84px;
+      font-size: 26px;
+      background: var(--bronze-ink);
+      color: #FFFFFF;
+      border: 0;
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(110, 85, 56, .22);
+    }
+    .btn-submit:hover { background: #5C4630; }
+
+    .btn-outline {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+    }
+    .btn-outline:hover { background: #FBF9F6; }
+
+    .btn-remove {
+      min-height: 48px;
+      padding: 6px 14px;
+      font-size: 18px;
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid transparent;
+      border-radius: 12px;
+    }
+    .btn-remove:hover { background: #F8F0EB; border-color: rgba(107, 74, 58, .28); }
+    .btn-danger {
+      background: var(--danger);
+      color: #FFFFFF;
+      border-color: var(--danger);
+    }
+    .btn-danger:hover { background: #59402F; }
+
+    /* ---------- 상단 ---------- */
+    .admin-header {
+      background: var(--bg);
+      color: var(--ink);
+      padding: 20px 0 18px;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+    }
+    .admin-header .eyebrow {
+      margin: 0 0 5px;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--bronze-ink);
+    }
+    .admin-header h1 {
+      margin: 0 0 5px;
+      font-family: var(--serif);
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+    }
+    .admin-lead {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    main { padding: 20px 0 84px; }
+
+    /* ---------- 안내 띠 ---------- */
+    .mode-banner {
+      margin: 0 0 18px;
+      padding: 15px 18px;
+      border-radius: 16px;
+      background: var(--bronze-soft);
+      color: var(--bronze-ink);
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.55;
+    }
+
+    /* ---------- 폼 카드 ---------- */
+    .form-card {
+      padding: 24px 18px 26px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .form-step + .form-step {
+      margin-top: 26px;
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+    }
+    .form-step h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      border: 1px solid var(--bronze);
+      background: #FBF7F1;
+      color: var(--bronze-ink);
+      font-size: 19px;
+      font-weight: 800;
+    }
+    .optional { font-size: 17px; font-weight: 600; color: var(--muted); }
+    .hint { margin: 0 0 14px; font-size: 18px; line-height: 1.5; color: var(--muted); }
+
+    /* ---------- 사진 고르기 ---------- */
+    .file-input {
+      position: absolute;
+      width: 1px; height: 1px;
+      opacity: 0;
+      overflow: hidden;
+    }
+    .file-input:focus-visible + .btn-photo { outline: 3px solid var(--bronze); outline-offset: 3px; }
+    .photo-preview { margin-top: 16px; }
+    .photo-preview img {
+      display: block;
+      width: 100%;
+      max-height: 320px;
+      object-fit: contain;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #F4F1EC;
+    }
+    .photo-file {
+      margin: 10px 0 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ok);
+      text-align: center;
+    }
+
+    /* ---------- 주력 상품 체크 ---------- */
+    .check-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 84px;
+      padding: 14px 16px;
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+      background: #FDFCFA;
+      cursor: pointer;
+      transition: border-color .15s ease, background-color .15s ease;
+    }
+    .check-card:has(.check-input:checked) {
+      border-color: var(--bronze);
+      background: #F8F2E9;
+    }
+    /* 초간단 켜기/끄기 스위치 (주력 상품) */
+    .check-input {
+      appearance: none;
+      -webkit-appearance: none;
+      position: relative;
+      width: 56px;
+      height: 34px;
+      flex: 0 0 auto;
+      margin: 0;
+      border: 0;
+      border-radius: 999px;
+      background: #DED7CD;
+      cursor: pointer;
+      transition: background-color .16s ease;
+    }
+    .check-input::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(28, 27, 26, .28);
+      transition: transform .16s ease;
+    }
+    .check-input:checked { background: var(--bronze-ink); }
+    .check-input:checked::after { transform: translateX(22px); }
+    .check-text { display: flex; flex-direction: column; gap: 2px; }
+    .check-text strong { font-size: 22px; font-weight: 800; line-height: 1.3; }
+    .check-text small { font-size: 17px; font-weight: 500; line-height: 1.45; color: var(--muted); }
+
+    /* ---------- 입력칸 ---------- */
+    .field { margin-bottom: 16px; }
+    .field:last-child { margin-bottom: 0; }
+    .field label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .field input {
+      display: block;
+      width: 100%;
+      min-height: 64px;
+      padding: 12px 16px;
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .field input::placeholder { color: #8A8278; font-size: 19px; font-weight: 400; opacity: 1; }
+    .field input:focus { border-color: var(--bronze); outline: 3px solid rgba(140, 111, 78, .25); outline-offset: 1px; }
+    .field-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field-two .field { margin-bottom: 0; }
+    .field-two input { font-size: 20px; }
+    .field-two input::placeholder { font-size: 17px; }
+
+    .form-error {
+      margin: 14px 0 0;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #FBF1EE;
+      color: #7E2B1F;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .form-actions { margin-top: 26px; }
+    .form-actions .btn-submit { margin-bottom: 8px; }
+
+    /* ---------- 올라간 상품 목록 ---------- */
+    .list-section { margin-top: 36px; }
+    .list-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .list-head h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 27px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 34px;
+      padding: 0 10px;
+      margin-left: 6px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-family: var(--sans);
+      font-size: 18px;
+      font-weight: 800;
+      vertical-align: 2px;
+    }
+    .btn-preview {
+      min-height: 52px;
+      padding: 8px 16px;
+      font-size: 17px;
+      border-radius: 14px;
+    }
+    .list-hint { margin: 0 0 14px; font-size: 17px; line-height: 1.5; color: var(--muted); }
+
+    .admin-list { display: grid; gap: 16px; }
+
+    .empty-box {
+      margin: 0;
+      padding: 28px 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--card);
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.5;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .admin-item {
+      padding: 16px 14px 18px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--card);
+      box-shadow: 0 6px 18px rgba(28, 27, 26, .05);
+    }
+    .admin-item.is-featured { border-color: rgba(140, 111, 78, .55); box-shadow: 0 8px 22px rgba(140, 111, 78, .12); }
+    .admin-item.is-sold_out .item-thumb img { filter: grayscale(.7); opacity: .7; }
+
+    .item-main { display: flex; gap: 14px; align-items: flex-start; }
+    .item-thumb {
+      width: 96px;
+      height: 120px;
+      flex: 0 0 auto;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #EFEBE5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #6C645B;
+      font-size: 17px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.3;
+    }
+    .item-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .item-info { flex: 1 1 auto; min-width: 0; }
+    .item-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+    .badge {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+    .badge-featured { background: rgba(255, 255, 255, .94); color: var(--bronze-ink); border: 1px solid rgba(140, 111, 78, .38); }
+    .badge-sample { background: var(--bronze-soft); color: var(--bronze-ink); }
+    .badge-available { background: var(--bronze-soft); color: var(--bronze-ink); }
+    .badge-last_one { background: var(--ink); color: #F8EEDC; border: 1px solid #D9B98C; }
+    .badge-sold_out { background: #4F4B47; color: #FFFFFF; }
+
+    .item-title {
+      margin: 0 0 4px;
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+    .item-meta {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    .item-price { color: var(--bronze-ink); font-weight: 800; }
+
+    .item-feature-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 12px;
+      width: 100%;
+      min-height: 56px;
+      margin: 0;
+      padding: 8px 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #FBF9F6;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .item-feature-toggle .check-input { width: 44px; height: 26px; }
+    .item-feature-toggle .check-input::after { top: 3px; left: 3px; width: 20px; height: 20px; }
+    .item-feature-toggle .check-input:checked::after { transform: translateX(18px); }
+
+    /* ---------- 재고 상태 원터치 전환 ---------- */
+    .status-block { margin-top: 14px; }
+    .status-label {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .status-switch {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .status-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 52px;
+      padding: 8px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .status-btn.is-active::before { content: "✓"; font-weight: 900; }
+    .status-btn:hover { background: #FBF9F6; }
+    .status-btn[data-status="available"].is-active { background: #FFFFFF; border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); color: var(--ink); }
+    .status-btn[data-status="last_one"].is-active { background: var(--ink); border-color: var(--ink); color: #F8EEDC; }
+    .status-btn[data-status="sold_out"].is-active { background: #4F4B47; border-color: #4F4B47; color: #FFFFFF; }
+
+    .item-actions { display: flex; flex-direction: column; gap: 4px; margin-top: 14px; align-items: stretch; }
+    .item-remove-row { display: flex; justify-content: flex-end; margin-top: 2px; }
+
+    .confirm-box {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      background: #F8F0EB;
+    }
+    .confirm-box p {
+      margin: 0 0 10px;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.45;
+      color: #5E4031;
+    }
+    .confirm-actions { display: flex; gap: 10px; }
+    .confirm-actions .btn { flex: 1 1 0; min-height: 56px; font-size: 19px; padding: 10px 12px; border-radius: 14px; }
+
+    /* ---------- 관리 비밀번호 / 초기화 ---------- */
+    .key-gate {
+      padding: 24px 18px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+    .key-gate h2 { margin: 0 0 8px; font-size: 25px; font-weight: 800; }
+    .key-gate p { margin: 0 0 14px; font-size: 18px; color: var(--muted); }
+    .key-gate input {
+      display: block;
+      width: 100%;
+      min-height: 64px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .danger-zone { margin-top: 36px; }
+    .danger-zone .btn { min-height: 54px; font-size: 18px; border-radius: 14px; }
+    .fine-print {
+      margin: 8px 0 0;
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* ---------- 토스트 ---------- */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      z-index: 99;
+      width: min(100% - 28px, 480px);
+      transform: translate(-50%, 12px);
+      padding: 11px 16px;
+      border-radius: 14px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.4;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .toast.is-visible { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+    .toast-undo {
+      display: inline-block;
+      margin-left: 10px;
+      padding: 3px 12px;
+      border: 1px solid rgba(255, 255, 255, .65);
+      border-radius: 999px;
+      background: transparent;
+      color: #FFFFFF;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.4;
+      cursor: pointer;
+      vertical-align: 1px;
+    }
+    .toast-undo:hover { background: rgba(255, 255, 255, .14); }
+
+    @media (max-width: 340px) {
+      .field-two { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="admin-header">
+    <div class="wrap">
+      <p class="eyebrow">101애비뉴 · 어머님 전용</p>
+      <h1>새 옷 올리기</h1>
+      <p class="admin-lead">사진만 찍어 올리시면 고객 화면에 바로 보여요.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p id="modeBanner" class="mode-banner">화면을 준비하고 있어요…</p>
+
+    <!-- 배포 후 관리 비밀번호(토큰)를 처음 한 번만 입력하는 칸 -->
+    <section id="keyGate" class="key-gate" hidden>
+      <h2 id="keyGateTitle">관리 비밀번호</h2>
+      <p id="keyGateDesc">처음 한 번만 입력하시면 이 폰에 기억해 둡니다.</p>
+      <input id="adminKeyInput" type="password" autocomplete="off" aria-labelledby="keyGateTitle">
+      <button type="button" id="adminKeySave" class="btn btn-submit btn-block">확인</button>
+      <p id="keyGateError" class="form-error" role="alert" hidden></p>
+    </section>
+
+    <div id="appArea" hidden>
+      <form id="productForm" class="form-card" novalidate>
+        <!-- 1. 사진 -->
+        <section class="form-step">
+          <h2><span class="step-num">1</span> 사진 찍기</h2>
+          <p class="hint">폰 카메라로 바로 찍거나, 앨범에서 고르세요.</p>
+          <input type="file" id="photoInput" class="file-input" accept="image/*" aria-label="사진 찍기 또는 앨범에서 고르기">
+          <label for="photoInput" class="btn btn-photo btn-block" id="photoButton">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.6"/></svg>
+            <span id="photoBtnText">사진 찍기 / 고르기</span>
+          </label>
+          <div id="photoPreviewWrap" class="photo-preview" hidden>
+            <img id="photoPreview" alt="고른 사진 미리보기">
+            <p id="photoFileName" class="photo-file">사진을 골랐어요.</p>
+          </div>
+        </section>
+
+        <!-- 2. 주력 상품 여부 -->
+        <section class="form-step">
+          <h2><span class="step-num">2</span> 주력 상품인가요?</h2>
+          <label class="check-card" for="featuredInput">
+            <input type="checkbox" id="featuredInput" class="check-input">
+            <span class="check-text">
+              <strong>주력 상품</strong>
+              <small>가장 잘 나가는 옷 — 페이지 맨 위에 큰 카드로 보여요</small>
+            </span>
+          </label>
+        </section>
+
+        <!-- 3. 간단 입력 -->
+        <section class="form-step">
+          <h2><span class="step-num">3</span> 간단히 적어 주세요 <span class="optional">(비워도 돼요)</span></h2>
+          <div class="field">
+            <label for="nameInput">품명</label>
+            <input id="nameInput" type="text" autocomplete="off" placeholder="예: 모카 패딩 조끼 셋업">
+          </div>
+          <div class="field">
+            <label for="priceInput">가격</label>
+            <input id="priceInput" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 59,000원 (비우면 카카오톡으로 문의)">
+          </div>
+          <div class="field-two">
+            <div class="field">
+              <label for="sizeInput">사이즈</label>
+              <input id="sizeInput" type="text" autocomplete="off" placeholder="예: FREE, 66">
+            </div>
+            <div class="field">
+              <label for="colorInput">색상</label>
+              <input id="colorInput" type="text" autocomplete="off" placeholder="예: 모카 브라운">
+            </div>
+          </div>
+        </section>
+
+        <div class="form-actions">
+          <button type="submit" id="submitBtn" class="btn btn-submit btn-block">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+            <span id="submitBtnText">등록하기</span>
+          </button>
+          <p id="formError" class="form-error" role="alert" hidden></p>
+        </div>
+      </form>
+
+      <!-- 올라간 상품 목록 -->
+      <section class="list-section" aria-labelledby="listTitle">
+        <div class="list-head">
+          <h2 id="listTitle">올라간 상품 <span id="countBadge" class="count-badge">0</span></h2>
+          <a id="previewLink" class="btn btn-outline btn-preview" href="index.html?preview=1" target="_blank" rel="noopener">고객 화면 미리보기</a>
+        </div>
+        <p class="list-hint">판매 상태는 버튼을 한 번 누르면 고객 화면에 바로 바뀌어요.</p>
+        <div id="adminList" class="admin-list" aria-live="polite">
+          <p class="empty-box">불러오는 중이에요…</p>
+        </div>
+      </section>
+
+      <section id="resetZone" class="danger-zone" hidden>
+        <button type="button" id="resetBtn" class="btn btn-outline btn-block">연습 상품 모두 지우기</button>
+        <p class="fine-print">연습용 화면에서만 쓸 수 있어요. 이 폰에만 저장된 연습 상품을 모두 지웁니다.</p>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p style="margin:16px;padding:16px;border-radius:14px;background:#fff;font-size:18px;line-height:1.6;">
+      사진을 올리시려면 휴대폰 브라우저에서 이 페이지를 다시 열어 주세요.
+    </p>
+  </noscript>
+
+  <script src="api-config.js"></script>
+  <script src="api.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var CFG = window.AVENUE_API_CONFIG || {};
+      var KEYS = window.AVENUE_STORAGE_KEYS || { products: "101avenue.products.v1", adminKey: "101avenue.adminKey.v1" };
+
+      var $ = function (id) { return document.getElementById(id); };
+
+      var modeBanner = $("modeBanner");
+      var keyGate = $("keyGate");
+      var keyGateTitle = $("keyGateTitle");
+      var keyGateDesc = $("keyGateDesc");
+      var adminKeyInput = $("adminKeyInput");
+      var adminKeySave = $("adminKeySave");
+      var keyGateError = $("keyGateError");
+      var appArea = $("appArea");
+
+      var form = $("productForm");
+      var photoInput = $("photoInput");
+      var photoBtnText = $("photoBtnText");
+      var photoPreviewWrap = $("photoPreviewWrap");
+      var photoPreview = $("photoPreview");
+      var photoFileName = $("photoFileName");
+      var featuredInput = $("featuredInput");
+      var nameInput = $("nameInput");
+      var priceInput = $("priceInput");
+      var sizeInput = $("sizeInput");
+      var colorInput = $("colorInput");
+      var submitBtn = $("submitBtn");
+      var submitBtnText = $("submitBtnText");
+      var formError = $("formError");
+      var adminList = $("adminList");
+      var countBadge = $("countBadge");
+      var previewLink = $("previewLink");
+      var resetZone = $("resetZone");
+      var resetBtn = $("resetBtn");
+      var toastEl = $("toast");
+
+      var adapter = null;
+      var state = null;
+      var pendingPhoto = null;   // { dataUrl, blob, filename, mime }
+      var saving = false;
+      var resetArmed = false;
+      var resetTimer = null;
+
+      var STATUSES = [
+        { value: "available", label: "판매중", badge: "판매중", toast: "「판매중」으로 바꿨어요." },
+        { value: "last_one", label: "마지막 1점", badge: "마지막 1점", toast: "「마지막 1점」 배지를 켰어요." },
+        { value: "sold_out", label: "판매완료", badge: "판매완료", toast: "「판매완료」로 바꿨어요." }
+      ];
+
+      /* ---------- 작은 도우미 ---------- */
+      var toastTimer = null;
+      function showToast(message, undoFn) {
+        toastEl.replaceChildren();
+        var label = document.createElement("span");
+        label.textContent = message;
+        toastEl.appendChild(label);
+        if (typeof undoFn === "function") {
+          var undo = document.createElement("button");
+          undo.type = "button";
+          undo.className = "toast-undo";
+          undo.textContent = "되돌리기";
+          undo.addEventListener("click", function () {
+            toastEl.classList.remove("is-visible");
+            undoFn();
+          });
+          toastEl.appendChild(undo);
+        }
+        toastEl.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove("is-visible"); }, undoFn ? 7000 : 3200);
+      }
+
+      function showError(message) {
+        if (!message) {
+          formError.hidden = true;
+          formError.textContent = "";
+          return;
+        }
+        formError.textContent = message;
+        formError.hidden = false;
+      }
+
+      function text(value) {
+        return value === null || value === undefined ? "" : String(value).trim();
+      }
+
+      function photoSrc(image) {
+        var src = text(image);
+        if (!src) return "";
+        if (/^(https?:)?\/\//i.test(src) || /^(data|blob):/i.test(src) || src.charAt(0) === "/" || src.indexOf("photos/") === 0) {
+          return src;
+        }
+        return "photos/" + src.split("/").map(encodeURIComponent).join("/");
+      }
+
+      function todayISO() {
+        var d = new Date();
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      }
+
+      function statusOf(product) {
+        var s = text(product && product.status);
+        if (s === "last_one" || s === "sold_out" || s === "available") return s;
+        if (product && product.soldout === true) return "sold_out";
+        return "available";
+      }
+
+      function statusLabel(status) {
+        for (var i = 0; i < STATUSES.length; i++) {
+          if (STATUSES[i].value === status) return STATUSES[i].label;
+        }
+        return "판매중";
+      }
+
+      /* ---------- 저장소(어댑터) 준비 ---------- */
+      function adapterNeedsKey(id) {
+        return id === "cloudflare" || id === "github" || id === "gdrive";
+      }
+
+      function loadStoredKey() {
+        try { return text(window.localStorage.getItem(KEYS.adminKey)); } catch (e) { return ""; }
+      }
+      function saveStoredKey(value) {
+        try { window.localStorage.setItem(KEYS.adminKey, value); } catch (e) { /* 저장 못 하면 이번만 사용 */ }
+      }
+
+      function applyKeyToConfig(key) {
+        if (CFG.adapter === "cloudflare") {
+          CFG.cloudflare = CFG.cloudflare || {};
+          CFG.cloudflare.adminKey = key;
+        } else if (CFG.adapter === "github") {
+          CFG.github = CFG.github || {};
+          CFG.github.token = key;
+        } else if (CFG.adapter === "gdrive") {
+          CFG.gdrive = CFG.gdrive || {};
+          CFG.gdrive.adminKey = key;
+        }
+      }
+
+      function existingKey() {
+        var fromConfig = "";
+        if (CFG.adapter === "cloudflare") fromConfig = text((CFG.cloudflare || {}).adminKey);
+        else if (CFG.adapter === "github") fromConfig = text((CFG.github || {}).token);
+        else if (CFG.adapter === "gdrive") fromConfig = text((CFG.gdrive || {}).adminKey);
+        return fromConfig || loadStoredKey();
+      }
+
+      function startApp() {
+        adapter = window.AvenueApi.createAdapter(CFG);
+
+        if (adapter.isLocalDemo) {
+          modeBanner.textContent = "연습용 화면이에요 — 이 폰에만 저장돼요.";
+          previewLink.textContent = "고객 화면 미리보기 (연습)";
+          previewLink.href = "index.html?preview=1";
+          resetZone.hidden = false;
+        } else {
+          modeBanner.textContent = "올린 상품은 고객 페이지에 바로 올라갑니다.";
+          previewLink.textContent = "고객 페이지 열기";
+          previewLink.href = "index.html";
+          resetZone.hidden = true;
+        }
+
+        keyGate.hidden = true;
+        appArea.hidden = false;
+        loadState();
+      }
+
+      function boot() {
+        if (adapterNeedsKey(CFG.adapter)) {
+          var key = existingKey();
+          if (!key) {
+            keyGateTitle.textContent = CFG.adapter === "github" ? "GitHub 토큰" : "관리 비밀번호";
+            keyGateDesc.textContent = CFG.adapter === "github"
+              ? "처음 한 번만 입력하시면 이 폰에 기억해 둡니다."
+              : "처음 한 번만 입력하시면 이 폰에 기억해 둡니다. (관리자만 아는 번호)";
+            adminKeyInput.setAttribute("inputmode", CFG.adapter === "github" ? "text" : "numeric");
+            keyGate.hidden = false;
+            appArea.hidden = true;
+            modeBanner.textContent = "관리 비밀번호를 입력하면 시작할 수 있어요.";
+            adminKeySave.addEventListener("click", function () {
+              var value = text(adminKeyInput.value);
+              if (!value) {
+                keyGateError.textContent = "비밀번호를 입력해 주세요.";
+                keyGateError.hidden = false;
+                return;
+              }
+              keyGateError.hidden = true;
+              saveStoredKey(value);
+              applyKeyToConfig(value);
+              startApp();
+            });
+            return;
+          }
+          applyKeyToConfig(key);
+        }
+        startApp();
+      }
+
+      /* ---------- 상태 불러오기 / 목록 그리기 ---------- */
+      async function loadState() {
+        try {
+          state = await adapter.fetchState();
+          renderList();
+        } catch (error) {
+          adminList.replaceChildren();
+          var box = document.createElement("p");
+          box.className = "empty-box";
+          box.textContent = "상품 목록을 불러오지 못했어요: " + (error && error.message ? error.message : error);
+          adminList.appendChild(box);
+          showToast("상품 목록을 불러오지 못했어요.");
+        }
+      }
+
+      function makeBadge(textValue, className) {
+        var span = document.createElement("span");
+        span.className = "badge " + className;
+        span.textContent = textValue;
+        return span;
+      }
+
+      function renderList() {
+        var products = state ? state.products : [];
+        countBadge.textContent = String(products.length);
+        adminList.replaceChildren();
+
+        if (products.length === 0) {
+          var empty = document.createElement("p");
+          empty.className = "empty-box";
+          empty.textContent = "아직 올라간 상품이 없어요. 위에서 첫 사진을 올려 보세요.";
+          adminList.appendChild(empty);
+          return;
+        }
+
+        for (var i = 0; i < products.length; i++) {
+          adminList.appendChild(makeListItem(products[i]));
+        }
+      }
+
+      function makeListItem(product) {
+        var status = statusOf(product);
+        var item = document.createElement("article");
+        item.className = "admin-item" + (product.featured ? " is-featured" : "") + (status === "sold_out" ? " is-sold_out" : "");
+        item.setAttribute("data-id", product.id);
+
+        var main = document.createElement("div");
+        main.className = "item-main";
+
+        // 썸네일
+        var thumb = document.createElement("div");
+        thumb.className = "item-thumb";
+        var src = photoSrc(product.image);
+        if (src) {
+          var img = document.createElement("img");
+          img.src = src;
+          img.alt = (product.name || "상품") + " 사진";
+          img.loading = "lazy";
+          img.addEventListener("error", function () {
+            thumb.replaceChildren(document.createTextNode("사진 없음"));
+          });
+          thumb.appendChild(img);
+        } else {
+          thumb.textContent = "사진 없음";
+        }
+        main.appendChild(thumb);
+
+        // 정보
+        var info = document.createElement("div");
+        info.className = "item-info";
+
+        var badges = document.createElement("div");
+        badges.className = "item-badges";
+        if (product.featured) badges.appendChild(makeBadge("주력 상품", "badge-featured"));
+        if (product.sample) badges.appendChild(makeBadge("샘플", "badge-sample"));
+        badges.appendChild(makeBadge(statusLabel(status), "badge-" + status));
+        info.appendChild(badges);
+
+        var title = document.createElement("h3");
+        title.className = "item-title";
+        title.textContent = product.name || "품명 없음";
+        info.appendChild(title);
+
+        var metaParts = [];
+        if (text(product.price)) metaParts.push(text(product.price));
+        if (text(product.size)) metaParts.push("사이즈 " + text(product.size));
+        if (text(product.color)) metaParts.push(text(product.color));
+        var meta = document.createElement("p");
+        meta.className = "item-meta";
+        if (metaParts.length) {
+          meta.textContent = metaParts.join(" · ");
+        } else {
+          meta.textContent = "품명·가격 없이 사진만 올림";
+        }
+        info.appendChild(meta);
+
+        main.appendChild(info);
+        item.appendChild(main);
+
+        // 재고 상태 원터치 전환
+        var statusBlock = document.createElement("div");
+        statusBlock.className = "status-block";
+        var statusLabelEl = document.createElement("p");
+        statusLabelEl.className = "status-label";
+        statusLabelEl.textContent = "판매 상태 — 한 번 누르면 바로 바뀌어요";
+        statusBlock.appendChild(statusLabelEl);
+
+        var statusSwitch = document.createElement("div");
+        statusSwitch.className = "status-switch";
+        statusSwitch.setAttribute("role", "group");
+        statusSwitch.setAttribute("aria-label", "판매 상태 바꾸기");
+        for (var s = 0; s < STATUSES.length; s++) {
+          (function (st) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "status-btn" + (status === st.value ? " is-active" : "");
+            b.setAttribute("data-status", st.value);
+            b.setAttribute("aria-pressed", status === st.value ? "true" : "false");
+            b.textContent = st.label;
+            if (status === st.value) {
+              b.disabled = false;
+            }
+            b.addEventListener("click", function () {
+              if (statusOf(product) === st.value) {
+                showToast("이미 「" + st.label + "」 상태예요.");
+                return;
+              }
+              setStatus(product.id, st.value, b);
+            });
+            statusSwitch.appendChild(b);
+          })(STATUSES[s]);
+        }
+        statusBlock.appendChild(statusSwitch);
+        item.appendChild(statusBlock);
+
+        // 주력 상품 전환 + 내리기 (한 줄에 컴팩트하게)
+        var actions = document.createElement("div");
+        actions.className = "item-actions";
+
+        var toggle = document.createElement("label");
+        toggle.className = "item-feature-toggle";
+        var toggleInput = document.createElement("input");
+        toggleInput.type = "checkbox";
+        toggleInput.className = "check-input";
+        toggleInput.checked = product.featured === true;
+        toggleInput.setAttribute("aria-label", "이 상품을 주력 상품으로 보여 주기");
+        toggleInput.addEventListener("change", function () {
+          toggleFeatured(product.id, toggleInput.checked, toggleInput);
+        });
+        toggle.appendChild(toggleInput);
+        toggle.appendChild(document.createTextNode("주력 상품으로 보여 주기"));
+        actions.appendChild(toggle);
+
+        var removeRow = document.createElement("div");
+        removeRow.className = "item-remove-row";
+        var removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "btn btn-remove";
+        removeBtn.textContent = "이 상품 내리기";
+        removeBtn.addEventListener("click", function () {
+          confirmBox.hidden = false;
+          actions.hidden = true;
+        });
+        removeRow.appendChild(removeBtn);
+        actions.appendChild(removeRow);
+        item.appendChild(actions);
+
+        var confirmBox = document.createElement("div");
+        confirmBox.className = "confirm-box";
+        confirmBox.hidden = true;
+        var confirmText = document.createElement("p");
+        confirmText.textContent = "이 상품을 고객 화면에서 내릴까요?";
+        confirmBox.appendChild(confirmText);
+        var confirmActions = document.createElement("div");
+        confirmActions.className = "confirm-actions";
+        var yesBtn = document.createElement("button");
+        yesBtn.type = "button";
+        yesBtn.className = "btn btn-danger";
+        yesBtn.textContent = "네, 내릴게요";
+        yesBtn.addEventListener("click", function () { removeProduct(product.id, yesBtn); });
+        var noBtn = document.createElement("button");
+        noBtn.type = "button";
+        noBtn.className = "btn btn-outline";
+        noBtn.textContent = "그만두기";
+        noBtn.addEventListener("click", function () {
+          confirmBox.hidden = true;
+          actions.hidden = false;
+        });
+        confirmActions.appendChild(yesBtn);
+        confirmActions.appendChild(noBtn);
+        confirmBox.appendChild(confirmActions);
+        item.appendChild(confirmBox);
+
+        return item;
+      }
+
+      /* ---------- 상품 추가 ---------- */
+      photoInput.addEventListener("change", async function () {
+        var file = photoInput.files && photoInput.files[0];
+        photoInput.value = "";   // 같은 사진을 다시 골라도 바뀌도록 초기화
+        if (!file) return;
+
+        showError("");
+        photoBtnText.textContent = "사진 준비 중…";
+        try {
+          pendingPhoto = await window.AvenueApi.preparePhoto(file);
+          photoPreview.src = pendingPhoto.dataUrl;
+          photoPreviewWrap.hidden = false;
+          photoFileName.textContent = "사진을 골랐어요. 마음에 안 들면 위 버튼으로 다시 고르세요.";
+          photoBtnText.textContent = "다른 사진 고르기";
+        } catch (error) {
+          pendingPhoto = null;
+          photoPreviewWrap.hidden = true;
+          photoBtnText.textContent = "사진 찍기 / 고르기";
+          showError(error && error.message ? error.message : "사진을 읽지 못했어요. 다른 사진으로 다시 해 주세요.");
+        }
+      });
+
+      // 가격을 "39000"처럼 숫자만 넣으면 "39,000원"으로 다듬어 줍니다.
+      priceInput.addEventListener("blur", function () {
+        var raw = text(priceInput.value).replace(/\s+/g, "");
+        if (/^\d+$/.test(raw)) {
+          priceInput.value = Number(raw).toLocaleString("ko-KR") + "원";
+        }
+      });
+
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        if (saving) return;
+        showError("");
+
+        if (!pendingPhoto) {
+          showError("먼저 맨 위에서 사진을 찍거나 골라 주세요.");
+          photoInput.focus();
+          photoButtonAttention();
+          return;
+        }
+
+        saving = true;
+        submitBtn.disabled = true;
+        submitBtnText.textContent = "올리는 중…";
+
+        try {
+          var uploaded = await adapter.uploadPhoto(pendingPhoto);
+          var product = {
+            id: window.AvenueApi.makeId(),
+            name: text(nameInput.value) || "새 옷",
+            price: text(priceInput.value),
+            size: text(sizeInput.value),
+            color: text(colorInput.value),
+            image: uploaded.image,
+            featured: featuredInput.checked === true,
+            sample: false,
+            status: "available",
+            soldout: false,
+            note: "",
+            createdAt: new Date().toISOString()
+          };
+
+          state.products.unshift(product);
+          state.updated = todayISO();
+          state.sample = false;
+          await adapter.saveState(state);
+
+          resetForm();
+          renderList();
+          showToast(product.featured ? "등록했어요! 맨 위 주력 상품에 보여요." : "등록했어요! 신상품 목록에 보여요.");
+        } catch (error) {
+          var message = error && error.message ? error.message : "등록하지 못했어요. 잠시 뒤 다시 해 주세요.";
+          showError(message);
+          showToast("등록하지 못했어요.");
+        } finally {
+          saving = false;
+          submitBtn.disabled = false;
+          submitBtnText.textContent = "등록하기";
+        }
+      });
+
+      function photoButtonAttention() {
+        var btn = $("photoButton");
+        btn.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      function resetForm() {
+        pendingPhoto = null;
+        photoInput.value = "";
+        photoPreviewWrap.hidden = true;
+        photoPreview.removeAttribute("src");
+        photoBtnText.textContent = "사진 찍기 / 고르기";
+        featuredInput.checked = false;
+        nameInput.value = "";
+        priceInput.value = "";
+        sizeInput.value = "";
+        colorInput.value = "";
+        showError("");
+      }
+
+      /* ---------- 내리기 / 주력 상품 바꾸기 / 판매 상태 바꾸기 ---------- */
+      async function removeProduct(id, button) {
+        button.disabled = true;
+        try {
+          state.products = state.products.filter(function (p) { return p.id !== id; });
+          state.updated = todayISO();
+          await adapter.saveState(state);
+          renderList();
+          showToast("내렸어요. 고객 화면에서 사라집니다.");
+        } catch (error) {
+          button.disabled = false;
+          showToast("내리지 못했어요: " + (error && error.message ? error.message : ""));
+        }
+      }
+
+      async function toggleFeatured(id, checked, inputEl) {
+        var target = null;
+        for (var i = 0; i < state.products.length; i++) {
+          if (state.products[i].id === id) { target = state.products[i]; break; }
+        }
+        if (!target) return;
+        var before = target.featured;
+        target.featured = checked;
+        try {
+          state.updated = todayISO();
+          await adapter.saveState(state);
+          renderList();
+          showToast(checked ? "주력 상품으로 바꿨어요." : "신상품 목록으로 바꿨어요.");
+        } catch (error) {
+          target.featured = before;
+          inputEl.checked = before;
+          showToast("바꾸지 못했어요: " + (error && error.message ? error.message : ""));
+        }
+      }
+
+      async function setStatus(id, status, buttonEl, skipUndo) {
+        var target = null;
+        for (var i = 0; i < state.products.length; i++) {
+          if (state.products[i].id === id) { target = state.products[i]; break; }
+        }
+        if (!target) return;
+        var beforeStatus = statusOf(target);
+        if (buttonEl) buttonEl.disabled = true;
+        target.status = status;
+        target.soldout = status === "sold_out";
+        try {
+          state.updated = todayISO();
+          await adapter.saveState(state);
+          renderList();
+          var msg = "바꿨어요.";
+          for (var s = 0; s < STATUSES.length; s++) {
+            if (STATUSES[s].value === status) msg = STATUSES[s].toast;
+          }
+          if (skipUndo || beforeStatus === status) {
+            showToast(msg);
+          } else {
+            showToast(msg, function () { setStatus(id, beforeStatus, null, true); });
+          }
+        } catch (error) {
+          target.status = beforeStatus;
+          target.soldout = beforeStatus === "sold_out";
+          if (buttonEl) buttonEl.disabled = false;
+          showToast("바꾸지 못했어요: " + (error && error.message ? error.message : ""));
+        }
+      }
+
+      /* ---------- 연습 데이터 모두 지우기 (연습 모드 전용) ---------- */
+      resetBtn.addEventListener("click", async function () {
+        if (!resetArmed) {
+          resetArmed = true;
+          resetBtn.textContent = "한 번 더 누르면 모두 지워요";
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(function () {
+            resetArmed = false;
+            resetBtn.textContent = "연습 상품 모두 지우기";
+          }, 4000);
+          return;
+        }
+        resetArmed = false;
+        clearTimeout(resetTimer);
+        resetBtn.textContent = "연습 상품 모두 지우기";
+        try {
+          state = { updated: todayISO(), sample: false, products: [] };
+          await adapter.saveState(state);
+          resetForm();
+          renderList();
+          showToast("연습 상품을 모두 지웠어요.");
+        } catch (error) {
+          showToast("지우지 못했어요: " + (error && error.message ? error.message : ""));
+        }
+      });
+
+      boot();
+    })();
+  </script>
+</body>
+</html>
